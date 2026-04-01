@@ -1,0 +1,22 @@
+# Global defaults
+Host *
+  AddKeysToAgent yes
+  IdentitiesOnly yes
+  ServerAliveInterval 60
+  ServerAliveCountMax 3
+  ForwardAgent no
+  HashKnownHosts yes
+
+# macOS Keychain integration (ignored on Linux/Windows)
+Match exec "uname -s | grep -q Darwin"
+  UseKeychain yes
+
+Host github.com
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed25519_github
+
+Host git.robodev.co
+  HostName git.robodev.co
+  User git
+  IdentityFile ~/.ssh/id_ed25519_robodev

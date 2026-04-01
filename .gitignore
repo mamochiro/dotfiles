@@ -1,0 +1,44 @@
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Secrets & credentials
+.env
+.env.*
+.env.local
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.credentials
+token.json
+credentials.json
+
+# SSH private keys (public keys .pub are fine)
+ssh/id_*
+!ssh/id_*.pub
+ssh/known_hosts
+
+# Cloud credentials
+.config/gcloud/
+.config/sops/
+.cloudflared/cert.pem
+.cloudflared/*.json
+kubeconfig
+kubeconfig.*
+*.kubeconfig
+
+# sops age keys
+keys.txt
+*.agekey
+
+# Terraform state
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# Install log
+.install.log

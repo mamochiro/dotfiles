@@ -1,0 +1,65 @@
+[user]
+	name = sarawut.n
+	email = sarawut@robowealth.co.th
+	signingkey = ~/.ssh/id_ed25519_robodev
+[init]
+	defaultBranch = main
+[core]
+	editor = code --wait
+	autocrlf = input
+[pull]
+	rebase = true
+[push]
+	autoSetupRemote = true
+[fetch]
+	prune = true
+[merge]
+	conflictstyle = zdiff3
+[diff]
+	algorithm = histogram
+[rerere]
+	enabled = true
+[branch]
+	sort = -committerdate
+[commit]
+	gpgsign = true
+[gpg]
+	format = ssh
+[rebase]
+	autoStash = true
+	autoSquash = true
+[column]
+	ui = auto
+[tag]
+	sort = -version:refname
+[credential "https://github.com"]
+	helper =
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !gh auth git-credential
+[alias]
+	s = status -sb
+	lg = log --oneline --graph --decorate -20
+	ll = log --oneline --graph --decorate --all -20
+	last = log -1 --stat
+	co = checkout
+	cb = checkout -b
+	cm = commit -m
+	aa = add -A
+	df = diff
+	ds = diff --staged
+	undo = reset --soft HEAD~1
+	amend = commit --amend --no-edit
+	st = stash
+	stp = stash pop
+	merged = branch --merged
+	cleanup = "!f() { local branches=$(git branch --merged | grep -v '\\*\\|main\\|master\\|develop'); if [ -z \"$branches\" ]; then echo 'No merged branches to clean.'; else echo \"$branches\" | xargs -n1 git branch -d; fi }; f"
+	gone = "!git fetch -p && git for-each-ref --format '%(refname:short) %(upstream:track)' refs/heads | awk '$2 == \"[gone]\" {print $1}'"
+	nuke = "!f() { git branch -D \"$1\" && git push origin --delete \"$1\"; }; f"
+	fixup = "!f() { git commit --fixup=\"$1\" && GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash \"$1\"~1; }; f"
+
+# Directory-based identity switching
+# ~/github/ repos → personal GitHub account
+[includeIf "gitdir:~/github/"]
+	path = ~/.gitconfig-personal
