@@ -58,11 +58,14 @@ step "Docker"
 mkdir -p "$HOME/.docker"
 if [ ! -f "$HOME/.docker/config.json" ]; then
   case "$OS" in
-    macos)   echo '{"credsStore":"osxkeychain"}' > "$HOME/.docker/config.json" ;;
-    linux)   echo '{"credsStore":"secretservice"}' > "$HOME/.docker/config.json" ;;
-    windows) echo '{"credsStore":"wincred"}' > "$HOME/.docker/config.json" ;;
+    macos)   echo '{"credsStore":"osxkeychain"}' > "$HOME/.docker/config.json"
+             ok "Docker credential helper configured ($OS)" ;;
+    linux)   echo '{"credsStore":"secretservice"}' > "$HOME/.docker/config.json"
+             ok "Docker credential helper configured ($OS)" ;;
+    windows) echo '{"credsStore":"wincred"}' > "$HOME/.docker/config.json"
+             ok "Docker credential helper configured ($OS)" ;;
+    *)       warn "Unknown OS ($OS) -- skipping Docker credential helper" ;;
   esac
-  ok "Docker credential helper configured ($OS)"
 else
   ok "Docker config already exists"
 fi

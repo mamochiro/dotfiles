@@ -64,7 +64,7 @@ cask "visual-studio-code"
 cask "goland"
 cask "iterm2"
 cask "postman"
-cask "lens"
+cask "freelens"
 cask "google-cloud-sdk"
 # Desktop Apps — productivity
 cask "notion"

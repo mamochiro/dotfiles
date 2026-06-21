@@ -148,7 +148,9 @@ killport() {
     return 1
   fi
   echo "Killing PID $pid on port $port..."
-  kill -9 "$pid" && echo "Done."
+  kill "$pid" 2>/dev/null && sleep 1
+  kill -0 "$pid" 2>/dev/null && kill -9 "$pid"
+  echo "Done."
 }
 
 # Quick HTTP server in current directory
@@ -171,8 +173,10 @@ dsh() {
 # Go: run tests with coverage and open in browser
 gocover() {
   local pkg="${1:-./...}"
-  go test -coverprofile=/tmp/go-coverage.out "$pkg" && \
-    go tool cover -html=/tmp/go-coverage.out
+  local out
+  out=$(mktemp /tmp/go-coverage.XXXXXX.out)
+  go test -coverprofile="$out" "$pkg" && go tool cover -html="$out"
+  rm -f "$out"
 }
 
 # Go: benchmark with comparison (run twice, compare)
@@ -234,9 +238,10 @@ gcb() {
 
 # Retry a command N times with delay (useful for flaky network calls)
 retry() {
-  local max="${1:?max retries required}" delay="${2:-2}" cmd="${@:3}"
+  local max="${1:?max retries required}" delay="${2:-2}"
+  shift 2
   local attempt=1
-  until eval "$cmd"; do
+  until "$@"; do
     if (( attempt >= max )); then
       echo "Failed after $max attempts" >&2
       return 1
