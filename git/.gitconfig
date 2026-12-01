@@ -1,7 +1,7 @@
 [user]
-	name = sarawut.n
-	email = sarawut@robowealth.co.th
-	signingkey = ~/.ssh/id_ed25519_robodev
+	name = Sarawut Nawawisitkul
+	email = 21281510+mamochiro@users.noreply.github.com
+	signingkey = ~/.ssh/id_ed25519_github
 [init]
 	defaultBranch = main
 [core]
@@ -60,6 +60,6 @@
 	fixup = "!f() { git commit --fixup=\"$1\" && GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash \"$1\"~1; }; f"
 
 # Directory-based identity switching
-# ~/github/ repos → personal GitHub account
-[includeIf "gitdir:~/github/"]
-	path = ~/.gitconfig-personal
+# ~/work/ repos → 7 Solutions work account
+[includeIf "gitdir:~/work/"]
+	path = ~/.gitconfig-work

@@ -64,10 +64,10 @@ OS-specific behavior uses `Match exec` in SSH config and `case "$(uname -s)"` in
 
 ### Git Multi-Account
 
-- **Default (work):** `sarawut.n` / `sarawut@robowealth.co.th` / key `id_ed25519_robodev`
-- **~/github/ (personal):** `Sarawut Nawawisitkul` / `21281510+mamochiro@users.noreply.github.com` / key `id_ed25519_github`
+- **Default (personal):** `Sarawut Nawawisitkul` / `21281510+mamochiro@users.noreply.github.com` / key `id_ed25519_github`
+- **~/work/ (7 Solutions GitLab, `git.7.solutions`):** `Sarawut Nawawisitkul` / `sarawut.n@7solutions.co.th` / key `id_ed25519_7solutions`
 
-Implemented via `[includeIf "gitdir:~/github/"]` in `.gitconfig` pointing to `.gitconfig-personal`.
+Implemented via `[includeIf "gitdir:~/work/"]` in `.gitconfig` pointing to `.gitconfig-work`. Each key is used for both SSH auth and commit signing.
 
 ### Idempotency
 

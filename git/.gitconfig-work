@@ -1,0 +1,6 @@
+# Work identity (7 Solutions GitLab)
+# Applied to repos under ~/work/ via includeIf in .gitconfig
+[user]
+	name = Sarawut Nawawisitkul
+	email = sarawut.n@7solutions.co.th
+	signingkey = ~/.ssh/id_ed25519_7solutions

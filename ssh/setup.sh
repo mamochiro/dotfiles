@@ -34,17 +34,17 @@ generate_key() {
 # GitHub (personal)
 generate_key "id_ed25519_github" "21281510+mamochiro@users.noreply.github.com" "GitHub"
 
-# RoboDev GitLab (work)
-generate_key "id_ed25519_robodev" "sarawut@robowealth.co.th" "RoboDev GitLab"
+# 7 Solutions GitLab (work)
+generate_key "id_ed25519_7solutions" "sarawut.n@7solutions.co.th" "7 Solutions GitLab"
 
 echo ""
 echo "Next steps:"
 echo "  1. Copy the GitHub public key above and add it at:"
 echo "     https://github.com/settings/ssh/new"
 echo ""
-echo "  2. Copy the RoboDev public key above and add it at:"
-echo "     https://git.robodev.co/-/user_settings/ssh_keys"
+echo "  2. Copy the 7 Solutions public key above and add it at:"
+echo "     https://git.7.solutions/-/user_settings/ssh_keys"
 echo ""
 echo "  3. Test connections:"
 echo "     ssh -T git@github.com"
-echo "     ssh -T git@git.robodev.co"
+echo "     ssh -T git@git.7.solutions"

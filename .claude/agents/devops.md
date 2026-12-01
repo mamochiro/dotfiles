@@ -41,7 +41,7 @@ These functions are defined in `zsh/aliases.zsh`:
 ## SSH Config
 - Uses `Match exec "uname -s | grep -q Darwin"` for macOS-only `UseKeychain`
 - Global defaults: `ForwardAgent no`, `HashKnownHosts yes`, `IdentitiesOnly yes`
-- Two keys: `id_ed25519_github` (personal) and `id_ed25519_robodev` (work)
+- Two keys: `id_ed25519_github` (personal GitHub) and `id_ed25519_7solutions` (work, git.7.solutions)
 
 ## Stack Context
 The user works with: GKE (Google Kubernetes Engine), Docker, Helm, CloudFlare, sops/age for secrets, trivy for scanning.

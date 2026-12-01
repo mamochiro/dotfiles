@@ -16,7 +16,7 @@ Host github.com
   User git
   IdentityFile ~/.ssh/id_ed25519_github
 
-Host git.robodev.co
-  HostName git.robodev.co
+Host git.7.solutions
+  HostName git.7.solutions
   User git
-  IdentityFile ~/.ssh/id_ed25519_robodev
+  IdentityFile ~/.ssh/id_ed25519_7solutions

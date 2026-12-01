@@ -20,7 +20,8 @@ symlink "$DOTFILES_DIR/zsh/aliases.zsh"  "$HOME/.aliases.zsh"
 
 # Git
 symlink "$DOTFILES_DIR/git/.gitconfig"          "$HOME/.gitconfig"
-symlink "$DOTFILES_DIR/git/.gitconfig-personal"  "$HOME/.gitconfig-personal"
+symlink "$DOTFILES_DIR/git/.gitconfig-work"     "$HOME/.gitconfig-work"
+mkdir -p "$HOME/work"
 
 # SSH
 mkdir -p "$HOME/.ssh"
@@ -40,7 +41,7 @@ ok "Symlinks done"
 # ── SSH keys ──────────────────────────────────────────────────────
 step "SSH keys"
 
-if [ -f "$HOME/.ssh/id_ed25519_github" ]; then
+if [ -f "$HOME/.ssh/id_ed25519_github" ] && [ -f "$HOME/.ssh/id_ed25519_7solutions" ]; then
   ok "SSH keys already exist"
 else
   read -p "Generate SSH keys? (y/n) " -n 1 -r

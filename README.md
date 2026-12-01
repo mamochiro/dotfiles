@@ -42,7 +42,7 @@ powershell -ExecutionPolicy Bypass -File windows\install.ps1
 ### Git
 
 - SSH commit signing
-- Multi-account: work (GitLab) + personal (GitHub) via `includeIf`
+- Multi-account: personal (GitHub, default) + work (7 Solutions GitLab, `~/work/`) via `includeIf`
 - Useful aliases: `git cleanup`, `git gone`, `git fixup`, `git nuke`, `git undo`
 - Auto-stash on rebase, auto-prune on fetch
 
@@ -58,7 +58,7 @@ powershell -ExecutionPolicy Bypass -File windows\install.ps1
 
 ### SSH
 
-- Ed25519 keys for GitHub (personal) + GitLab (work)
+- Ed25519 keys for GitHub (personal) + 7 Solutions GitLab (work)
 - Hardened defaults: `ForwardAgent no`, `HashKnownHosts yes`, `IdentitiesOnly yes`
 - macOS Keychain integration (auto-detected, ignored on Linux)
 
@@ -85,8 +85,8 @@ dotfiles/
 │   ├── .p10k.zsh           # Powerlevel10k theme
 │   └── aliases.zsh         # Aliases + functions
 ├── git/
-│   ├── .gitconfig          # Default (work) + includeIf for personal
-│   └── .gitconfig-personal # GitHub personal identity
+│   ├── .gitconfig          # Git config + personal identity + includeIf for work
+│   └── .gitconfig-work     # 7 Solutions work identity
 ├── ssh/
 │   ├── config              # SSH hosts + hardened defaults
 │   └── setup.sh            # Key generation (platform-aware)

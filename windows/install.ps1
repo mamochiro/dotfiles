@@ -63,11 +63,9 @@ Write-Host "`n--- Linking Git config ---" -ForegroundColor Blue
 
 $gitconfigSrc = "$dotfilesDir\git\.gitconfig"
 $gitconfigDst = "$env:USERPROFILE\.gitconfig"
-$gitconfigPersonalSrc = "$dotfilesDir\git\.gitconfig-personal"
-$gitconfigPersonalDst = "$env:USERPROFILE\.gitconfig-personal"
 
 Copy-Item $gitconfigSrc $gitconfigDst -Force
-Copy-Item $gitconfigPersonalSrc $gitconfigPersonalDst -Force
+Copy-Item "$dotfilesDir\git\.gitconfig-work" "$env:USERPROFILE\.gitconfig-work" -Force
 Write-Host "[OK] Git config copied" -ForegroundColor Green
 
 # ── SSH key generation ────────────────────────────────────────────
@@ -82,18 +80,18 @@ if (!(Test-Path $githubKey)) {
     if ($response -eq 'y') {
         Write-Host "Generating GitHub key..."
         ssh-keygen -t ed25519 -C "21281510+mamochiro@users.noreply.github.com" -f $githubKey
-        Write-Host "Generating RoboDev key..."
-        ssh-keygen -t ed25519 -C "sarawut@robowealth.co.th" -f "$sshDir\id_ed25519_robodev"
+        Write-Host "Generating 7 Solutions key..."
+        ssh-keygen -t ed25519 -C "sarawut.n@7solutions.co.th" -f "$sshDir\id_ed25519_7solutions"
 
         # Copy SSH config
         Copy-Item "$dotfilesDir\ssh\config" "$sshDir\config" -Force
 
         Write-Host "`nPublic keys:" -ForegroundColor Cyan
-        Write-Host "GitHub:  " -NoNewline; Get-Content "$githubKey.pub"
-        Write-Host "RoboDev: " -NoNewline; Get-Content "$sshDir\id_ed25519_robodev.pub"
+        Write-Host "GitHub:      " -NoNewline; Get-Content "$githubKey.pub"
+        Write-Host "7 Solutions: " -NoNewline; Get-Content "$sshDir\id_ed25519_7solutions.pub"
         Write-Host "`nAdd them at:"
-        Write-Host "  GitHub:  https://github.com/settings/ssh/new"
-        Write-Host "  RoboDev: https://git.robodev.co/-/user_settings/ssh_keys"
+        Write-Host "  GitHub:      https://github.com/settings/ssh/new"
+        Write-Host "  7 Solutions: https://git.7.solutions/-/user_settings/ssh_keys"
     }
 } else {
     Write-Host "[OK] SSH keys already exist" -ForegroundColor Green

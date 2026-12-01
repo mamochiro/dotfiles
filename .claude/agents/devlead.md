@@ -30,8 +30,8 @@ scripts/
 windows/install.ps1          # Native Windows: winget packages
 Brewfile                     # macOS Homebrew packages
 macos/defaults.sh            # macOS system preferences
-git/.gitconfig               # Git config with includeIf for multi-account
-git/.gitconfig-personal      # GitHub personal identity
+git/.gitconfig               # Git config + personal identity + includeIf for work
+git/.gitconfig-work          # 7 Solutions work identity
 ssh/config                   # Cross-platform SSH config (Match exec for macOS Keychain)
 ssh/setup.sh                 # SSH key generation (platform-aware)
 zsh/.zshrc                   # Cross-platform zsh config (multi-path plugin discovery)
@@ -53,8 +53,8 @@ setup-languages.sh           # Go + Node.js (fnm) setup
 - `./install.sh macos` — Apply macOS defaults
 
 ## Multi-Account Git
-- **Default (work):** `sarawut.n` / `sarawut@robowealth.co.th` / signing key `id_ed25519_robodev`
-- **~/github/ (personal):** `Sarawut Nawawisitkul` / `21281510+mamochiro@users.noreply.github.com` / signing key `id_ed25519_github`
+- **~/work/ (7 Solutions GitLab):** `Sarawut Nawawisitkul` / `sarawut.n@7solutions.co.th` / signing key `id_ed25519_7solutions`
+- **Default (personal):** `Sarawut Nawawisitkul` / `21281510+mamochiro@users.noreply.github.com` / signing key `id_ed25519_github`
 
 ## Stack Context
 The user is a software engineer working with: Go, Next.js, Kubernetes, Docker, GCP.
